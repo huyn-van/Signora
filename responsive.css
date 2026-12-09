@@ -1,0 +1,19 @@
+/* ==================== RESPONSIVE (tải cuối cùng để ghi đè các file khác) ==================== */
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; }
+  .hero-grid, .guide-grid, .fail-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .block { margin-top: 3.5rem; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1.0625rem; }
+  #result { font-size: 3.2rem; }
+  .cam-controls .btn { width: 100%; }
+  .sentence-actions .btn { flex: 1 1 100%; }
+
+  .navbar-wrapper { padding: 0 0.75rem; top: 0.65rem; }
+  .navbar { padding: 0.45rem 0.6rem 0.45rem 1rem; }
+  .brand-title { font-size: 0.92rem; }
+  .status-pill { font-size: 0.78rem; padding: 0.3rem 0.75rem; }
+}
