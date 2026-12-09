@@ -1,0 +1,80 @@
+/* ==================== LAYOUT CHUNG: main, tiêu đề mục, thẻ, footer ==================== */
+main {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem var(--gutter) 4rem;
+}
+
+section[id] { scroll-margin-top: 5.5rem; }
+.block { margin-top: 5rem; }
+.block > .section-head { margin-bottom: 1.75rem; }
+
+.section-head {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--water);
+  margin-bottom: 0.45rem;
+}
+
+.section-label span {
+  color: var(--heat);
+}
+
+.section-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "YEAR" 2000;
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--deep);
+}
+
+/* Climate Crisis không có chữ có dấu tiếng Việt -> tiêu đề tiếng Việt dùng Be Vietnam Pro để không bị lẫn font */
+.section-head h2 {
+  font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; color: var(--deep);
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 26rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.card {
+  background: rgba(232, 240, 243, 0.65);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  padding: 1.5rem;
+  box-shadow: 0 16px 36px -14px rgba(10, 46, 61, 0.1);
+}
+
+.hint-line { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); min-height: 1.3em; }
+
+footer {
+  position: relative; z-index: 1; padding: 2rem var(--gutter) 3rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.92rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+footer a { color: var(--water); font-weight: 600; }
