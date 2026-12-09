@@ -1,0 +1,84 @@
+/* ==================== BASE: biến màu, reset, nền trang ==================== */
+:root {
+  --ice-1: #f4f8f9;
+  --ice-2: #e8f0f3;
+  --ice-3: #dae7ec;
+
+  --deep: #0a2e3d;
+  --water: #2b8499;
+  --water-light: #8fd0e0;
+  --heat: #ff5b3a;
+
+  --ink: var(--deep);
+  --muted: #4a6774;
+  --line: rgba(10, 46, 61, 0.14);
+
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Climate Crisis", var(--font-body);
+  --font-heading: "Be Vietnam Pro", var(--font-body);
+
+  --pad-x: clamp(1.25rem, 5vw, 4rem);
+  --gutter: max(var(--pad-x), calc((100vw - 72rem) / 2));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ice-1);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(10, 46, 61, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+::selection {
+  background: var(--heat);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--heat);
+  outline-offset: 4px;
+}
+
+p, li, h1, h2, h3 { overflow-wrap: anywhere; }
+
+/* Vệt sáng đi theo con trỏ chuột */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 155, 176, 0.14) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow { display: none; }
+}
