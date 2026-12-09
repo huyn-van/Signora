@@ -17,8 +17,8 @@
 .prediction-display {
   text-align: center;
   padding: 1.5rem 1rem;
-  background: var(--deep);
-  color: var(--ice-1);
+  background: var(--panel);
+  color: var(--on-panel);
   border-radius: 1rem;
   position: relative;
   overflow: hidden;
@@ -43,7 +43,7 @@
   height: 4.5rem;
   min-height: 0;
   overflow: hidden;
-  color: var(--ice-1);
+  color: var(--on-panel);
 }
 
 .conf-row {
@@ -57,7 +57,7 @@
 }
 
 #confValue {
-  color: var(--deep);
+  color: var(--ink);
 }
 
 .progress-track {
@@ -72,7 +72,7 @@
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--water), var(--heat));
+  background: var(--grad);
   border-radius: 999px;
   transition: width 0.15s var(--ease-out);
 }
@@ -81,8 +81,8 @@
 .top3 { margin-top: 1.1rem; display: grid; gap: 0.5rem; height: 5.6rem; overflow: hidden; align-content: start; }
 .top3-row { display: grid; grid-template-columns: 3.6rem 1fr 3.4rem; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
 .top3-row .bar { height: 6px; background: var(--ice-3); border-radius: 999px; overflow: hidden; }
-.top3-row .bar i { display: block; height: 100%; width: 0; background: var(--water); transition: width 0.15s; }
-.top3-row b { color: var(--deep); text-align: right; }
+.top3-row .bar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width 0.15s; }
+.top3-row b { color: var(--ink); text-align: right; }
 
 /* Thanh giữ yên tay */
 .hold-label { margin-top: 1.1rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); min-height: 1.3em; }
@@ -102,7 +102,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--deep);
+  color: var(--ink);
   word-wrap: break-word;
   margin-bottom: 1rem;
 }

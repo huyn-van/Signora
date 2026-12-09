@@ -1,0 +1,84 @@
+/* 26127329 */
+/* Ha Thien Nhan */
+/* 26C10 */
+
+/* ==================== THEME: chế độ tối + nút chuyển + đổi logo ==================== */
+/* Chế độ sáng nằm ở :root trong base.css. File này chỉ ghi đè biến khi data-theme="dark". */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ice-1: #07101f;
+  --ice-2: #0e1a31;
+  --ice-3: #18284a;
+
+  --water: #5db6ee;
+  --water-light: #8cc8f0;
+  --violet-text: #a995f5;
+
+  --ink: #eaf1fb;
+  --muted: #9db0cb;
+  --line: rgba(160, 190, 235, 0.16);
+  --panel: #040a16;
+  --on-panel: #f1f6fb;
+  --card-bg: rgba(16, 28, 52, 0.62);
+  --nav-bg: rgba(7, 16, 31, 0.8);
+  --chip-bg: #1b3560;
+  --chip-fg: #eaf2fb;
+  --btn-bg: linear-gradient(135deg, #2f6fdc, #6a4fc0);
+  --btn-bg-hover: linear-gradient(135deg, #3b7ced, #7a5ad4);
+  --btn-fg: #ffffff;
+  --btn-shadow: rgba(106, 79, 192, 0.5);
+  --shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+  --shadow-nav: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 22px 40px -14px rgba(0, 0, 0, 0.7);
+  --dot: rgba(160, 190, 235, 0.07);
+  --glow: rgba(47, 181, 196, 0.18);
+  --bg-glow-1: rgba(47, 181, 196, 0.14);
+  --bg-glow-2: rgba(106, 79, 192, 0.18);
+  --bad-bg: rgba(255, 91, 58, 0.14);
+  --bad-fg: #ff9a82;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-fg: #4fe0b0;
+}
+
+/* Logo: hai bản, hiện đúng bản theo giao diện (không cần JS nên không bị nháy) */
+.brand-logo .logo-dark { display: none; }
+:root[data-theme="dark"] .brand-logo .logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo .logo-dark { display: block; }
+
+/* Nút chuyển sáng / tối */
+.nav-right { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+
+.theme-toggle {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--ice-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+}
+.theme-toggle:hover { background: var(--ice-3); transform: rotate(-12deg); }
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Hiệu ứng chuyển màu mượt, chỉ bật trong lúc bấm nút (để không làm chậm lúc cuộn / dùng camera) */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after { transition: none !important; }
+  .theme-toggle:hover { transform: none; }
+}

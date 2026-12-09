@@ -3,8 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASL AI – Nhận diện chữ cái ngôn ngữ ký hiệu bằng camera</title>
-  <meta name="description" content="ASL AI nhận diện bảng chữ cái ngôn ngữ ký hiệu Mỹ (ASL) trực tiếp trên trình duyệt bằng MediaPipe Hands và TensorFlow.js.">
+  <title>Signora – Nhận diện chữ cái ngôn ngữ ký hiệu bằng camera</title>
+  <meta name="description" content="Signora nhận diện bảng chữ cái ngôn ngữ ký hiệu Mỹ (ASL) trực tiếp trên trình duyệt bằng MediaPipe Hands và TensorFlow.js.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8fc">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Đặt giao diện sáng/tối ngay từ đầu (trước khi vẽ trang) để không bị nháy màu -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('signora-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#07101f' : '#f5f8fc');
+    })();
+  </script>
 
   <!-- Thư viện bên ngoài -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
@@ -19,6 +37,7 @@
 
   <!-- CSS (thứ tự quan trọng: responsive.css phải nằm cuối) -->
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/buttons.css">
@@ -35,7 +54,10 @@
   <div class="navbar-wrapper">
     <nav class="navbar">
       <div class="brand">
-        <span class="brand-title">ASL AI</span>
+        <a class="brand-logo" href="#gioi-thieu" aria-label="Signora – về đầu trang">
+          <img class="logo-light" src="assets/logo-light.png" alt="Signora" width="112" height="38">
+          <img class="logo-dark" src="assets/logo-dark.png" alt="" width="112" height="38" aria-hidden="true">
+        </a>
       </div>
       <div class="nav-links">
         <a href="#gioi-thieu">Giới thiệu</a>
@@ -44,9 +66,15 @@
         <a href="#ai-sai">AI sai khi nào?</a>
         <a href="#thanh-vien">Thành viên</a>
       </div>
-      <div class="status-pill">
-        <span id="statusDot" class="status-dot"></span>
-        <span id="statusText">Sẵn sàng khởi động</span>
+      <div class="nav-right">
+        <div class="status-pill">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Sẵn sàng khởi động</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
       </div>
     </nav>
   </div>
@@ -57,14 +85,14 @@
       <div class="section-head">
         <div>
           <div class="section-label"><span>01</span> — Giới thiệu</div>
-          <h1>ASL AI</h1>
+          <h1>Signora</h1>
         </div>
-        <p>Trợ lý AI đọc bảng chữ cái ngôn ngữ ký hiệu Mỹ (ASL) qua camera, ngay trên trình duyệt.</p>
+        <p>Signora là trợ lý AI đọc bảng chữ cái ngôn ngữ ký hiệu Mỹ (ASL) qua camera, ngay trên trình duyệt.</p>
       </div>
       <div class="hero-grid">
         <div class="card info-card">
           <h3>Tên AI</h3>
-          <p><strong>ASL AI</strong> — mô hình nhận diện chữ cái ngôn ngữ ký hiệu ASL từ hình dạng bàn tay.</p>
+          <p><strong>Signora</strong> — mô hình nhận diện chữ cái ngôn ngữ ký hiệu ASL từ hình dạng bàn tay.</p>
         </div>
         <div class="card info-card">
           <h3>Làm được việc gì?</h3>
@@ -254,11 +282,11 @@
       </div>
       <!-- TODO (nhóm): sửa tên, MSSV, vai trò của từng thành viên; thêm/bớt thẻ .member cho đủ số người. -->
       <div class="team-grid">
-        <div class="card member"><div class="avatar" data-initial="A"><img src="https://scontent-sin2-2.xx.fbcdn.net/v/t1.15752-9/912322562_1838366540816166_632264797825753591_n.jpg?stp=dst-jpg_tt6&cstp=mx4096x2730&ctp=s2048x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeGgUCzgY6NnwaHTVBJXV0RZ-nbQocHsFy_6dtChwewXLw73Ev32uVHqCHVjIiP3_QoTMvP0kJwZ1FWyxOysldrA&_nc_ohc=4p9cEQC1iT8Q7kNvwGXhiIG&_nc_oc=AdpkBMqaU4WqrHzuTSCjQivk6edAtTPaROPwSDXfuBWORCP8_CU2iJVCEuhOhYcBtfqoC2buVxhnAz-P25ydqOJe&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_ss=7a2a8&oh=03_Q7cD6wHbhf2LJIHwtGxtqK1In6h9gzEprpbX9_Ctt9MkvB9YEQ&oe=6B25ED4D" alt="Ảnh đại diện thành viên A" width="1024" height="1024" loading="lazy" onerror="this.remove()"></div><h3>Huỳnh Thị Thanh Vân</h3><div class="role">Trưởng nhóm &amp; kiểm thử dữ liệu</div><div class="mssv">MSSV: 26127498</div></div>
-        <div class="card member"><div class="avatar" data-initial="B"><img src="https://scontent-sin11-1.xx.fbcdn.net/v/t1.15752-9/912264966_1857860578881295_2581936059088561418_n.jpg?stp=dst-jpg_tt6&cstp=mx459x380&ctp=s459x380&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFCnNq3ILOZUU0YQS5qg6fc9LRjys7KlgP0tGPKzsqWA2mADZHvOwyiZVuokURjCA1RX4eiknWXKXZyNMpplLPW&_nc_ohc=EzEyXFnBv1oQ7kNvwG9yohw&_nc_oc=AdqYS8kX88rbKac8yvF6Fe_4CKXbT-T5fy_2biHVQtZ9dYYf6LzLEzBnT_qgDVbD_akvdUrj4ZEmZIlclRHv79I_&_nc_zt=23&_nc_ht=scontent-sin11-1.xx&_nc_ss=7a2a8&oh=03_Q7cD6wGfRfoN3KjqVr7bfpKZqEPFZjjYmE1SHogiL3hKEgpwCw&oe=6B25EA1D" alt="Ảnh đại diện thành viên B" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Đào Ngọc Quỳnh Anh</h3><div class="role">Huấn luyện mô hình AI</div><div class="mssv">MSSV: 26127014</div></div>
-        <div class="card member"><div class="avatar" data-initial="C"><img src="https://scontent.fsgn8-4.fna.fbcdn.net/v/t39.30808-6/861163357_1143198368530780_7551376958213768000_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1933&ctp=s1920x1933&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFyOS0yxaDr1ojASSfJ0Z9uhHVViRjHNFGEdVWJGMc0Ub6pCWiiq9v86HhWX2Qf-2Sak4KOKctJyCtaC_bIF-ha&_nc_ohc=E8UZboqkNxcQ7kNvwFsd5TG&_nc_oc=AdqzBoFh8OgOdSV-HTagyyePqZ7r5w8JwS9K1hvyuDsADVXoNlgLcurK1aTv8DgWs6c&_nc_zt=23&_nc_ht=scontent.fsgn8-4.fna&_nc_gid=rg-ysV0M15MG0fd-JJlEfQ&_nc_ss=7b3a8&oh=00_AQVeDPy_JRBswLGLaSmjx0Re32xfs18UyVfnD_33zIF3kQ&oe=6B1636A0" alt="Ảnh đại diện thành viên C" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Liêu Minh Thy</h3><div class="role">kiểm thử dữ liệu &amp; báo cáo</div><div class="mssv">MSSV: 26127449</div></div>
-        <div class="card member"><div class="avatar" data-initial="D"><img src="avatars/nhan.jpg" alt="Ảnh đại diện thành viên D" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Hà Thiện Nhân</h3><div class="role">Giao diện website</div><div class="mssv">MSSV: 26127329</div></div>
-        <div class="card member"><div class="avatar" data-initial="E"><img src="https://scontent-sin11-2.xx.fbcdn.net/v/t1.15752-9/913886432_1732213835290938_3819832643534450005_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHhIwqcNupfjq50fQvXDLMSBu2S6p9kUDcG7ZLqn2RQN-jcXFr3LfGL9Z9xH8lZeMhmav3N0m-tHYeo5s7xOKpD&_nc_ohc=8aaaBpVehj4Q7kNvwH868nt&_nc_oc=AdqxjmdExgpU6vjhrE0R6vcTo6_fnj3E-zZRnXuWfzUpczBeESpEJMvdndC7Q2g0Zh402jgXfGerOkKbqT43SzxF&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_ss=7a2a8&oh=03_Q7cD6wGWmzWZ7Jj-LGXEt7RP_YX_xOoRK43RNr6M-xPIQCI0IQ&oe=6B25EBAB" alt="Ảnh đại diện thành viên E" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Dương Trí Hưng</h3><div class="role">Kiểm thử &amp; GitHub</div><div class="mssv">MSSV: 26127146</div></div>
+        <div class="card member"><div class="avatar" data-initial="V"><img src="avatars/van.jpg" alt="Ảnh đại diện Huỳnh Thị Thanh Vân" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Huỳnh Thị Thanh Vân</h3><div class="role">Trưởng nhóm &amp; kiểm thử dữ liệu</div><div class="mssv">MSSV: 26127498</div></div>
+        <div class="card member"><div class="avatar" data-initial="A"><img src="avatars/Anh.jpg" alt="Ảnh đại diện Đào Ngọc Quỳnh Anh" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Đào Ngọc Quỳnh Anh</h3><div class="role">Huấn luyện mô hình AI</div><div class="mssv">MSSV: 26127014</div></div>
+        <div class="card member"><div class="avatar" data-initial="T"><img src="avatars/thy.jpg" alt="Ảnh đại diện Liêu Minh Thy" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Liêu Minh Thy</h3><div class="role">kiểm thử dữ liệu &amp; báo cáo</div><div class="mssv">MSSV: 26127449</div></div>
+        <div class="card member"><div class="avatar" data-initial="N"><img src="avatars/nhan.jpg" alt="Ảnh đại diện Hà Thiện Nhân" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Hà Thiện Nhân</h3><div class="role">Giao diện website</div><div class="mssv">MSSV: 26127329</div></div>
+        <div class="card member"><div class="avatar" data-initial="H"><img src="avatars/hung.jpg" alt="Ảnh đại diện Dương Trí Hưng" width="512" height="512" loading="lazy" onerror="this.remove()"></div><h3>Dương Trí Hưng</h3><div class="role">Kiểm thử &amp; GitHub</div><div class="mssv">MSSV: 26127146</div></div>
       </div>
     </section>
   </main>
@@ -269,6 +297,7 @@
   </footer>
 
   <!-- JavaScript (thứ tự quan trọng: các file sau dùng biến/hàm của file trước) -->
+  <script src="js/theme.js"></script>
   <script src="js/config.js"></script>
   <script src="js/dom.js"></script>
   <script src="js/ui.js"></script>

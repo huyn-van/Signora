@@ -10,7 +10,7 @@ function friendlyError(err) {
   if (name === 'NotFoundError') return 'Không tìm thấy camera';
   if (name === 'NotReadableError') return 'Camera đang được app khác sử dụng';
   if (!window.isSecureContext) return 'Cần mở trang bằng https hoặc localhost';
-  return 'Lỗi: ' + (err && err.message ? err.message : err);
+  return err && err.message ? err.message : 'Lỗi: ' + err;
 }
 
 // Được gọi từ nút "Bật Webcam & Bắt đầu" trong index.html
@@ -25,6 +25,8 @@ function stopCamera() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   videoEl.srcObject = null;
   running = false;
+  stableLabel = "";
+  stableCount = 0;
   ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
   placeholderEl.style.display = '';
   warningBanner.style.display = 'none';
@@ -54,7 +56,12 @@ async function init() {
   setStatus('loading', 'Đang tải model AI...');
 
   try {
-    await loadModel();
+    try {
+      await loadModel();
+    } catch (modelErr) {
+      console.error(modelErr);
+      throw new Error('Không tải được model AI (kiểm tra thư mục mlp_web_model/ có model.json và file .bin)');
+    }
 
     if (!hands) hands = createHands();
 
@@ -68,7 +75,6 @@ async function init() {
     running = true;
     setCam('info', 'Đang mở camera…', 'Hãy bấm Cho phép nếu trình duyệt hỏi');
     lastHandTime = Date.now();
-    noHandSince = Date.now();
     await camera.start();
     placeholderEl.style.display = 'none';
     startBtn.innerText = 'Tắt Webcam';

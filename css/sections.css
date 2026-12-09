@@ -2,20 +2,20 @@
 
 /* ---------- 1. Giới thiệu ---------- */
 .hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.info-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--deep); }
+.info-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--ink); }
 .info-card p, .info-card li { color: var(--muted); font-size: 1rem; }
 .info-card ul { padding-left: 1.2rem; }
 .info-card li + li { margin-top: 0.35rem; }
 .tag { display: inline-block; padding: 0.15rem 0.6rem; margin: 0 0.25rem 0.3rem 0; border-radius: 999px;
-       background: var(--ice-1); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; color: var(--deep); }
+       background: var(--ice-1); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; color: var(--ink); }
 .tech-row { margin-top: 1.25rem; }
-.tech-row .tag { background: var(--deep); color: var(--ice-1); border-color: var(--deep); }
+.tech-row .tag { background: var(--chip-bg); color: var(--chip-fg); border-color: transparent; }
 
 /* ---------- 3. Hướng dẫn ---------- */
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .guide-item { display: flex; gap: 1rem; }
 .guide-num {
-  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--deep); color: var(--ice-1);
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--chip-bg); color: var(--chip-fg);
   display: grid; place-items: center; font-weight: 700;
 }
 .guide-item h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
@@ -25,8 +25,8 @@
   font-size: 0.9rem; font-weight: 600;
 }
 .distance-bar div { padding: 0.6rem 0.4rem; border-radius: 0.75rem; border: 1px solid var(--line); }
-.d-bad { background: rgba(255, 91, 58, 0.1); color: #b6381d; }
-.d-ok { background: rgba(16, 185, 129, 0.14); color: #0b7a57; }
+.d-bad { background: var(--bad-bg); color: var(--bad-fg); }
+.d-ok { background: var(--ok-bg); color: var(--ok-fg); }
 .tip-box {
   margin-top: 1.25rem; padding: 1rem 1.15rem; border-radius: 1rem; background: var(--ice-1);
   border: 1px dashed var(--water);
@@ -39,7 +39,7 @@
 .fail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .fail-card h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 1.1rem; margin-bottom: 0.5rem; }
 .pair { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.01em;
-        background: var(--deep); color: var(--ice-1); padding: 0.1rem 0.7rem; border-radius: 0.6rem; font-size: 1rem; }
+        background: var(--chip-bg); color: var(--chip-fg); padding: 0.1rem 0.7rem; border-radius: 0.6rem; font-size: 1rem; }
 .fail-card p { color: var(--muted); font-size: 1rem; }
-.fail-card .fix { margin-top: 0.6rem; font-size: 0.95rem; color: var(--deep); font-weight: 600; }
-.fail-card .fix span { color: var(--heat); }
+.fail-card .fix { margin-top: 0.6rem; font-size: 0.95rem; color: var(--ink); font-weight: 600; }
+.fail-card .fix span { color: var(--violet-text); }

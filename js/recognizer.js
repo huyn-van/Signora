@@ -7,7 +7,6 @@ let lastAddedTime = 0;
 
 // Trạng thái theo dõi bàn tay (được camera.js khởi tạo khi bật camera)
 let lastHandTime = 0;
-let noHandSince = 0;
 
 // Dừng đếm "giữ yên" và đưa thanh tiến trình về 0
 function resetHold() {
@@ -86,8 +85,8 @@ function onResults(results) {
   // --- Đúng 1 tay: vẽ khung xương bàn tay ---
   warningBanner.style.display = 'none';
   const landmarks = multiLandmarks[0];
-  drawConnectors(ctx, landmarks, HAND_CONNECTIONS, { color: '#8fd0e0', lineWidth: 3 });
-  drawLandmarks(ctx, landmarks, { color: '#ff5b3a', lineWidth: 1, radius: 4 });
+  drawConnectors(ctx, landmarks, HAND_CONNECTIONS, { color: '#4fd1e0', lineWidth: 3 });
+  drawLandmarks(ctx, landmarks, { color: '#b39dff', lineWidth: 1, radius: 4 });
   ctx.restore();
 
   // --- Kiểm tra vị trí / kích thước tay ---

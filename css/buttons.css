@@ -9,20 +9,21 @@
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 600;
-  border: 1.5px solid var(--deep);
+  border: 1.5px solid var(--ink);
   cursor: pointer;
   transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 .btn-primary {
-  background: var(--deep);
-  color: var(--ice-1);
+  background: var(--btn-bg);
+  border-color: transparent;
+  color: var(--btn-fg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #06212c;
+  background: var(--btn-bg-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px -6px rgba(10, 46, 61, 0.35);
+  box-shadow: 0 10px 24px -6px var(--btn-shadow);
 }
 
 .btn-primary:disabled {
@@ -32,7 +33,7 @@
 
 .btn-outline {
   background: transparent;
-  color: var(--deep);
+  color: var(--ink);
 }
 
 .btn-outline:hover {
@@ -62,7 +63,7 @@
 }
 
 .toggle-label input {
-  accent-color: var(--heat);
+  accent-color: var(--blue);
   width: 1rem;
   height: 1rem;
   cursor: pointer;

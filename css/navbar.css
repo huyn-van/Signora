@@ -15,12 +15,12 @@
   max-width: 72rem;
   margin: 0 auto;
   padding: 0.55rem 0.75rem 0.55rem 1.35rem;
-  background: rgba(244, 248, 249, 0.82);
+  background: var(--nav-bg);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 10px 30px -10px rgba(10, 46, 61, 0.08);
+  box-shadow: var(--shadow-nav);
 }
 
 .brand {
@@ -29,21 +29,15 @@
   gap: 0.6rem;
 }
 
-.brand-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-variation-settings: "YEAR" 1979;
-  font-size: 1.05rem;
-  letter-spacing: 0.2px;
-  color: var(--deep);
-}
+.brand-logo { display: inline-flex; align-items: center; line-height: 0; border-radius: 0.5rem; }
+.brand-logo img { height: 2.5rem; width: auto; display: block; }
 
 .nav-links { display: flex; gap: 0.25rem; }
 .nav-links a {
   padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
   color: var(--muted); text-decoration: none; transition: background 0.2s, color 0.2s;
 }
-.nav-links a:hover { background: var(--ice-3); color: var(--deep); }
+.nav-links a:hover { background: var(--ice-3); color: var(--ink); }
 
 /* Viên thuốc trạng thái */
 .status-pill {
@@ -56,7 +50,7 @@
   border: 1px solid var(--line);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--deep);
+  color: var(--ink);
   max-width: 60vw;
   white-space: nowrap;
 }

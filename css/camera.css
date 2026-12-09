@@ -1,9 +1,9 @@
-/* khung camera*/
+/* ==================== CỘT TRÁI: KHUNG CAMERA ==================== */
 .video-wrapper {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: var(--deep);
+  background: var(--panel);
   border-radius: 1rem;
   overflow: hidden;
   display: flex;
@@ -23,7 +23,7 @@ canvas {
 .placeholder {
   position: absolute;
   text-align: center;
-  color: var(--ice-2);
+  color: var(--on-panel);
   padding: 1.5rem;
 }
 
@@ -63,7 +63,7 @@ canvas {
   flex-wrap: wrap;
 }
 
-/* trạng thái camera */
+/* Thanh trạng thái camera (hướng dẫn người dùng ngay trên khung hình) */
 .cam-status {
   position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem;
   display: none; align-items: center; gap: 0.6rem;
@@ -75,7 +75,7 @@ canvas {
 }
 .cam-status.show { display: flex; }
 .cam-status .ico { flex: none; font-size: 1.25rem; }
-.cam-status.info { background: rgba(43, 132, 153, 0.92); }
+.cam-status.info { background: rgba(36, 104, 196, 0.92); }
 .cam-status.warn { background: rgba(214, 122, 20, 0.94); }
 .cam-status.bad  { background: rgba(255, 91, 58, 0.94); }
 .cam-status.ok   { background: rgba(16, 150, 105, 0.94); }

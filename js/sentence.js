@@ -32,7 +32,7 @@ function clearSentence() {
 
 function copySentence() {
   if (!sentence) return;
-  navigator.clipboard.writeText(sentence);
+  if (navigator.clipboard) navigator.clipboard.writeText(sentence).catch(() => {});
   setStatus('active', 'Đã sao chép!');
   setTimeout(() => setStatus('active', 'Đang nhận diện'), 1500);
 }

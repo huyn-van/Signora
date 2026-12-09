@@ -1,17 +1,51 @@
 /* ==================== BASE: biến màu, reset, nền trang ==================== */
 :root {
-  --ice-1: #f4f8f9;
-  --ice-2: #e8f0f3;
-  --ice-3: #dae7ec;
+  color-scheme: light;
 
-  --deep: #0a2e3d;
-  --water: #2b8499;
-  --water-light: #8fd0e0;
-  --heat: #ff5b3a;
+  /* Nền & bề mặt (chế độ sáng) */
+  --ice-1: #f5f8fc;
+  --ice-2: #e9f0f8;
+  --ice-3: #dce7f4;
 
-  --ink: var(--deep);
-  --muted: #4a6774;
-  --line: rgba(10, 46, 61, 0.14);
+  /* Bảng màu lấy từ logo Signora: navy của chữ + gradient tím → xanh dương → teal của icon */
+  --navy: #0b1a33;
+  --blue: #2b7fd6;
+  --teal: #2fb5c4;
+  --violet: #6a4fc0;
+  --grad: linear-gradient(90deg, var(--violet), var(--blue) 55%, var(--teal));
+  --grad-diag: linear-gradient(135deg, var(--violet), var(--blue) 55%, var(--teal));
+
+  --deep: var(--navy);
+  --water: #2468c4;          /* màu nhấn dùng cho chữ/liên kết */
+  --water-light: #8cc8f0;
+  --violet-text: #6a4fc0;
+  --heat: #ff5b3a;           /* chỉ dùng cho cảnh báo / xóa */
+
+  /* Màu theo vai trò (đổi theo giao diện) */
+  --ink: var(--navy);
+  --muted: #4a5f7a;
+  --line: rgba(11, 26, 51, 0.14);
+  --panel: #0b1a33;          /* khung camera, ô kết quả: luôn tối */
+  --on-panel: #f1f6fb;
+  --card-bg: rgba(233, 240, 248, 0.65);
+  --nav-bg: rgba(245, 248, 252, 0.82);
+  --chip-bg: #0b1a33;
+  --chip-fg: #f5f8fc;
+  --btn-bg: #0b1a33;
+  --btn-bg-hover: #06122a;
+  --btn-fg: #f5f8fc;
+  --btn-shadow: rgba(11, 26, 51, 0.35);
+  --shadow: 0 16px 36px -14px rgba(11, 26, 51, 0.12);
+  --shadow-nav: 0 10px 30px -10px rgba(11, 26, 51, 0.1);
+  --shadow-hover: 0 22px 40px -14px rgba(11, 26, 51, 0.2);
+  --dot: rgba(11, 26, 51, 0.06);
+  --glow: rgba(47, 181, 196, 0.16);
+  --bg-glow-1: rgba(47, 181, 196, 0.1);
+  --bg-glow-2: rgba(106, 79, 192, 0.08);
+  --bad-bg: rgba(255, 91, 58, 0.1);
+  --bad-fg: #b6381d;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-fg: #0b7a57;
 
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Climate Crisis", var(--font-body);
@@ -33,7 +67,11 @@ html {
 }
 
 body {
-  background: var(--ice-1);
+  background-color: var(--ice-1);
+  background-image:
+    radial-gradient(60rem 28rem at 88% -8%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(50rem 26rem at -6% 2%, var(--bg-glow-2), transparent 60%);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
@@ -46,19 +84,19 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(10, 46, 61, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
   z-index: -1;
 }
 
 ::selection {
-  background: var(--heat);
+  background: var(--violet);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--heat);
+  outline: 2px solid var(--water);
   outline-offset: 4px;
 }
 
@@ -72,7 +110,7 @@ p, li, h1, h2, h3 { overflow-wrap: anywhere; }
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(63, 155, 176, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 0;
